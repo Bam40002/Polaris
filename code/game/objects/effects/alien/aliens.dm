@@ -443,7 +443,7 @@ var/global/const/MAX_GROWTH_TIME = 3000
 /obj/effect/alien/egg/Initialize()
 	. = ..()
 	if(config.aliens_allowed)
-		addtimer(CALLBACK(src, .proc/Grow), rand(MIN_GROWTH_TIME,MAX_GROWTH_TIME))
+		addtimer(CALLBACK(src, PROC_REF(Grow)), rand(MIN_GROWTH_TIME,MAX_GROWTH_TIME))
 	else
 		return INITIALIZE_HINT_QDEL
 */

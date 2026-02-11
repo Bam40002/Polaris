@@ -51,7 +51,7 @@
 			active_beams |= drain_beam
 		if(!merging)	// Don't add a ton of timers if this procs faster than 2 seconds, just average every 2.
 			merging = TRUE
-			addtimer(CALLBACK(src, .proc/averagelife), 2 SECONDS)
+			addtimer(CALLBACK(src, PROC_REF(averagelife)), 2 SECONDS)
 
 /datum/artifact_effect/extreme/lifemerger/proc/averagelife()
 	listclearnulls(active_beams)	// Clear nulls from mobs leaving the range.
